@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">পার্সোনাল হিসাব</string>
+    <string name="nav_home">হোম</string>
+    <string name="nav_history">ইতিহাস</string>
+    <string name="nav_reports">রিপোর্ট</string>
+    <string name="nav_wallets">ওয়ালেট</string>
+    <string name="greeting_morning">সুপ্রভাত</string>
+    <string name="greeting_afternoon">শুভ অপরাহ্ণ</string>
+    <string name="greeting_evening">শুভ সন্ধ্যা</string>
+    <string name="greeting_night">শুভ রাত্রি</string>
+    <string name="current_balance">বর্তমান ব্যালেন্স</string>
+    <string name="available_balance">ব্যবহারযোগ্য ব্যালেন্স</string>
+    <string name="total_savings">মোট সঞ্চয়</string>
+    <string name="total_income">মোট আয়</string>
+    <string name="total_expenses">মোট ব্যয়</string>
+    <string name="today_income">আজকের আয়</string>
+    <string name="today_expenses">আজকের ব্যয়</string>
+    <string name="type_income">আয়</string>
+    <string name="type_expense">ব্যয়</string>
+    <string name="type_transfer">ট্রান্সফার</string>
+    <string name="type_savings">সঞ্চয়</string>
+    <string name="action_add_transaction">লেনদেন যোগ করুন</string>
+    <string name="action_save">সংরক্ষণ</string>
+    <string name="action_cancel">বাতিল</string>
+    <string name="action_delete">মুছুন</string>
+    <string name="action_confirm_delete">আপনি কি নিশ্চিত? এটি মুছে ফেলা হবে।</string>
+    <string name="error_amount_required">সঠিক পরিমাণ লিখুন</string>
+    <string name="error_wallet_required">একটি ওয়ালেট নির্বাচন করুন</string>
+    <string name="error_insufficient_available">ব্যবহারযোগ্য ব্যালেন্স যথেষ্ট নয়</string>
+    <string name="error_generic">কিছু ভুল হয়েছে। আবার চেষ্টা করুন।</string>
+    <string name="empty_transactions">এখনো কোনো লেনদেন নেই</string>
+    <string name="settings">সেটিংস</string>
+    <string name="language">ভাষা</string>
+    <string name="theme">থিম</string>
+    <string name="theme_system">সিস্টেম ডিফল্ট</string>
+    <string name="theme_light">লাইট</string>
+    <string name="theme_dark">ডার্ক</string>
+    <string name="local_data_warning">লোকাল ডেটা ব্যাকআপ ছাড়া অ্যাপ আনইনস্টল করলে বা ডিভাইস নষ্ট হলে হারিয়ে যেতে পারে।</string>
+</resources>
