@@ -3,6 +3,10 @@ package com.personalhisab.app.data
 import com.personalhisab.app.data.local.*
 import java.util.UUID
 
+const val COLLECTION_WALLETS = "wallets"
+const val COLLECTION_TRANSACTIONS = "transactions"
+const val COLLECTION_BUDGETS = "budgets"
+
 class HisabRepository(private val db: HisabDatabase) {
     private val walletDao = db.walletDao()
     private val txDao = db.transactionDao()
@@ -10,6 +14,7 @@ class HisabRepository(private val db: HisabDatabase) {
     private val savingsDao = db.savingsDao()
     private val budgetDao = db.budgetDao()
     private val settingsDao = db.settingsDao()
+    private val deletionDao = db.deletionDao()
 
     val wallets = walletDao.observeAll()
     val categories = categoryDao.observeActive()
@@ -47,7 +52,15 @@ class HisabRepository(private val db: HisabDatabase) {
     suspend fun updateWallet(w: WalletEntity, now: Long) = walletDao.update(w.copy(updatedAt = now))
 
     /** @return true if deleted, false if archived because it has history. */
-    suspend fun deleteOrArchiveWallet(id: String, now: Long) = walletDao.deleteOrArchive(id, now)
+    suspend fun deleteOrArchiveWallet(id: String, now: Long): Boolean {
+        val deleted = walletDao.deleteOrArchive(id, now)
+        if (deleted) recordDeletion(COLLECTION_WALLETS, id, now) // so cloud sync removes it on other devices
+        return deleted
+    }
+
+    /** Must be called whenever a synced record is hard-deleted (wallets, transactions, budgets). */
+    suspend fun recordDeletion(collection: String, recordId: String, now: Long) =
+        deletionDao.insert(DeletionEntity("$collection:$recordId", collection, recordId, now))
 
     suspend fun saveNickname(name: String) = settingsDao.save(AccountSettingsEntity(nickname = name.trim()))
 

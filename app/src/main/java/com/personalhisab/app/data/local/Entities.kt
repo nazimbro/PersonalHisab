@@ -113,3 +113,12 @@ data class SyncMetadataEntity(
     val lastStatus: String = "NOT_CONFIGURED",
     val pendingRetry: Boolean = false,
 )
+
+/** Tombstone: remembers a deleted record so cloud sync can delete it on the user's other devices too. */
+@Entity(tableName = "deletions")
+data class DeletionEntity(
+    @PrimaryKey val id: String, // "<collection>:<recordId>"
+    val collection: String,
+    val recordId: String,
+    val deletedAt: Long,
+)

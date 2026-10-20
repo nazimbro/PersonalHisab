@@ -12,6 +12,8 @@ interface WalletDao {
     @Insert(onConflict = OnConflictStrategy.ABORT) suspend fun insert(w: WalletEntity)
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertAllIgnore(w: List<WalletEntity>): List<Long>
     @Update suspend fun update(w: WalletEntity)
+    /** Insert-or-update WITHOUT delete+insert, so RESTRICT foreign keys are not tripped (used by cloud sync). */
+    @Upsert suspend fun upsert(w: WalletEntity)
     @Query("SELECT COUNT(*) FROM transactions WHERE walletId = :id OR toWalletId = :id")
     suspend fun transactionCount(id: String): Int
     @Query("DELETE FROM wallets WHERE id = :id") suspend fun delete(id: String)
@@ -38,6 +40,7 @@ interface TransactionDao {
     @Insert(onConflict = OnConflictStrategy.ABORT) suspend fun insert(t: TransactionEntity)
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertAllIgnore(t: List<TransactionEntity>): List<Long>
     @Update suspend fun update(t: TransactionEntity)
+    @Upsert suspend fun upsert(t: TransactionEntity)
     @Query("DELETE FROM transactions WHERE id = :id") suspend fun delete(id: String)
     @Query("DELETE FROM transactions WHERE groupId = :groupId") suspend fun deleteGroup(groupId: String)
 
@@ -63,6 +66,7 @@ interface CategoryDao {
     @Query("SELECT COUNT(*) FROM categories") suspend fun count(): Int
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertAllIgnore(c: List<CategoryEntity>): List<Long>
     @Update suspend fun update(c: CategoryEntity)
+    @Upsert suspend fun upsert(c: CategoryEntity)
 }
 
 @Dao
@@ -76,6 +80,8 @@ interface SavingsDao {
     @Insert(onConflict = OnConflictStrategy.ABORT) suspend fun insertGoal(g: SavingsGoalEntity)
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertGoalsIgnore(g: List<SavingsGoalEntity>): List<Long>
     @Update suspend fun updateGoal(g: SavingsGoalEntity)
+    @Upsert suspend fun upsertGoal(g: SavingsGoalEntity)
+    @Upsert suspend fun upsertAllocation(a: SavingsAllocationEntity)
     @Insert(onConflict = OnConflictStrategy.ABORT) suspend fun insertAllocation(a: SavingsAllocationEntity)
     @Insert(onConflict = OnConflictStrategy.IGNORE) suspend fun insertAllocationsIgnore(a: List<SavingsAllocationEntity>): List<Long>
     @Query("SELECT COALESCE(SUM(amount),0) FROM savings_allocations WHERE goalId = :goalId")
@@ -95,7 +101,15 @@ interface BudgetDao {
 @Dao
 interface SettingsDao {
     @Query("SELECT * FROM account_settings WHERE id = 1") fun observe(): Flow<AccountSettingsEntity?>
+    @Query("SELECT * FROM account_settings WHERE id = 1") suspend fun get(): AccountSettingsEntity?
+    @Query("SELECT * FROM sync_metadata WHERE id = 1") suspend fun getSync(): SyncMetadataEntity?
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun save(s: AccountSettingsEntity)
     @Query("SELECT * FROM sync_metadata WHERE id = 1") fun observeSync(): Flow<SyncMetadataEntity?>
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun saveSync(s: SyncMetadataEntity)
+}
+
+@Dao
+interface DeletionDao {
+    @Query("SELECT * FROM deletions") suspend fun getAll(): List<DeletionEntity>
+    @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun insert(d: DeletionEntity)
 }

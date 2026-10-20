@@ -19,6 +19,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.personalhisab.app.R
 import com.personalhisab.app.domain.TxType
 import com.personalhisab.app.ui.add.AddTransactionSheet
+import com.personalhisab.app.ui.auth.AccountDialog
+import com.personalhisab.app.ui.auth.AuthViewModel
+import com.personalhisab.app.ui.auth.LoginScreen
+import com.personalhisab.app.ui.auth.NotConfiguredScreen
 import com.personalhisab.app.ui.history.HistoryScreen
 import com.personalhisab.app.ui.home.HomeScreen
 import com.personalhisab.app.ui.theme.HisabTheme
@@ -29,11 +33,24 @@ private enum class Tab(val label: Int, val icon: androidx.compose.ui.graphics.ve
     REPORTS(R.string.nav_reports, Icons.Filled.BarChart), WALLETS(R.string.nav_wallets, Icons.Filled.AccountBalanceWallet)
 }
 
+/** Auth gate: signed-in users (or offline users when Firebase is not configured) see the app, others see login. */
 @Composable
-fun HisabRoot(vm: HisabViewModel = viewModel()) {
+fun HisabRoot(authVm: AuthViewModel = viewModel()) {
+    val user by authVm.user.collectAsStateWithLifecycle()
+    var continueOffline by rememberSaveable { mutableStateOf(false) }
+    when {
+        !authVm.configured -> if (continueOffline) HisabMain(authVm) else NotConfiguredScreen { continueOffline = true }
+        user == null -> LoginScreen(authVm)
+        else -> HisabMain(authVm)
+    }
+}
+
+@Composable
+private fun HisabMain(authVm: AuthViewModel, vm: HisabViewModel = viewModel()) {
     val state by vm.state.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
     var addType by remember { mutableStateOf<TxType?>(null) }
+    var showAccount by remember { mutableStateOf(false) }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -55,12 +72,15 @@ fun HisabRoot(vm: HisabViewModel = viewModel()) {
         val m = Modifier.padding(padding)
         when (tab) {
             Tab.HOME -> HomeScreen(state, onAdd = { addType = it }, onSeeAll = { tab = Tab.HISTORY },
-                onOpenWallets = { tab = Tab.WALLETS }, onSaveNickname = vm::saveNickname, modifier = m)
+                onOpenWallets = { tab = Tab.WALLETS }, onSaveNickname = vm::saveNickname,
+                onOpenAccount = if (authVm.configured) ({ showAccount = true }) else null, modifier = m)
             Tab.HISTORY -> HistoryScreen(state, m)
             Tab.REPORTS -> Box(m.fillMaxSize(), contentAlignment = Alignment.Center) { Text(stringResource(R.string.reports_soon)) }
             Tab.WALLETS -> WalletsScreen(state, vm::addWallet, vm::updateWallet, vm::deleteOrArchiveWallet, m)
         }
     }
+
+    if (showAccount) AccountDialog(authVm, onDismiss = { showAccount = false })
 
     addType?.let { type ->
         AddTransactionSheet(state, type, onDismiss = { addType = null },

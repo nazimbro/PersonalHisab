@@ -37,7 +37,8 @@ private fun greetingRes(): Int = when (Calendar.getInstance().get(Calendar.HOUR_
 @Composable
 fun HomeScreen(
     state: AppState, onAdd: (TxType) -> Unit, onSeeAll: () -> Unit,
-    onOpenWallets: () -> Unit, onSaveNickname: (String) -> Unit, modifier: Modifier = Modifier,
+    onOpenWallets: () -> Unit, onSaveNickname: (String) -> Unit, onOpenAccount: (() -> Unit)? = null,
+    modifier: Modifier = Modifier,
 ) {
     var editNick by remember { mutableStateOf(false) }
     val colors = HisabTheme.colors
@@ -55,6 +56,9 @@ fun HomeScreen(
                     val greet = stringResource(greetingRes())
                     Text(if (state.nickname.isBlank()) greet else "$greet, ${state.nickname}",
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                if (onOpenAccount != null) {
+                    IconButton(onOpenAccount) { Icon(Icons.Filled.AccountCircle, stringResource(R.string.account_title)) }
                 }
             }
         }

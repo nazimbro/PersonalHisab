@@ -16,6 +16,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -74,7 +75,7 @@ fun WalletsScreen(
         }
     }
 
-    if (creating) WalletDialog(null, { creating = false }) { name, icon, opening -> onAdd(name, icon, opening); creating = false }
+    if (creating) WalletDialog(null, { creating = false }, onSave = { name, icon, opening -> onAdd(name, icon, opening); creating = false })
     editing?.let { w ->
         WalletDialog(w.wallet, { editing = null }, onSave = { name, icon, opening ->
             onUpdate(w.wallet.copy(name = name, iconKey = icon, openingBalance = opening)); editing = null

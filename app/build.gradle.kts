@@ -5,7 +5,7 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
-// Firebase is OPTIONAL: the plugin is applied only when you add google-services.json.
+// Firebase is OPTIONAL at build time: the plugin is applied only when app/google-services.json exists.
 if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
 }
@@ -59,8 +59,9 @@ dependencies {
     ksp("androidx.room:room-compiler:2.6.1")
 
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.1") // Task.await() for Firebase
 
-    // Firebase (used in Stage 9; harmless when not configured)
+    // Firebase Auth + Firestore (login and cloud sync). Inactive until app/google-services.json is added.
     implementation(platform("com.google.firebase:firebase-bom:33.3.0"))
     implementation("com.google.firebase:firebase-auth-ktx")
     implementation("com.google.firebase:firebase-firestore-ktx")

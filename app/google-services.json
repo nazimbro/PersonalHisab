@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "284015138844",
+    "project_id": "personalhisab-9f49e",
+    "storage_bucket": "personalhisab-9f49e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:284015138844:android:0851ec2acc81c5dbb527d9",
+        "android_client_info": {
+          "package_name": "com.personalhisab.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAot0lafe00EDWuqoGbNGPsY9T8wMANaEw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
