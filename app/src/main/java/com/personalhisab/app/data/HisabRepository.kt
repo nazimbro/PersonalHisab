@@ -1,5 +1,6 @@
 package com.personalhisab.app.data
 
+import androidx.room.withTransaction
 import com.personalhisab.app.data.local.*
 import java.util.UUID
 
@@ -84,4 +85,84 @@ class HisabRepository(private val db: HisabDatabase) {
             "", "", group, true, now, now) else null
         txDao.insertTransfer(transfer, feeTx)
     }
+    // ---- transactions: edit / delete -------------------------------------------------------------
+
+    suspend fun updateTransaction(t: TransactionEntity, now: Long) = txDao.update(t.copy(updatedAt = now))
+
+    /** Edits a transfer and keeps its fee row in step (update, create or remove) in ONE database transaction. */
+    suspend fun updateTransfer(
+        original: TransactionEntity, feeRow: TransactionEntity?, amount: Long, newFee: Long,
+        fromId: String, toId: String, epochMillis: Long, hasTime: Boolean, description: String, note: String, now: Long,
+    ) {
+        db.withTransaction {
+            txDao.update(
+                original.copy(amount = amount, walletId = fromId, toWalletId = toId, epochMillis = epochMillis,
+                    hasTime = hasTime, description = description.trim(), note = note.trim(), updatedAt = now)
+            )
+            applyFee(original, feeRow, newFee, fromId, epochMillis, hasTime, now)
+        }
+    }
+
+    private suspend fun applyFee(
+        transfer: TransactionEntity, feeRow: TransactionEntity?, newFee: Long,
+        fromId: String, epochMillis: Long, hasTime: Boolean, now: Long,
+    ) {
+        if (newFee > 0 && feeRow != null) {
+            txDao.update(feeRow.copy(amount = newFee, walletId = fromId, epochMillis = epochMillis, hasTime = hasTime, updatedAt = now))
+        } else if (newFee > 0) {
+            txDao.insert(
+                TransactionEntity(id(), "EXPENSE", newFee, fromId, null, null, epochMillis, hasTime, "", "",
+                    transfer.groupId, true, now, now)
+            )
+        } else if (feeRow != null) {
+            txDao.delete(feeRow.id)
+            recordDeletion(COLLECTION_TRANSACTIONS, feeRow.id, now)
+        }
+    }
+
+    /** Deletes a transaction (a transfer takes its fee row with it) and records tombstones for cloud sync. */
+    suspend fun deleteTransaction(t: TransactionEntity, now: Long) {
+        db.withTransaction {
+            val rows = if (t.groupId != null) txDao.byGroup(t.groupId) else listOf(t)
+            txDao.deleteWithGroup(t)
+            rows.forEach { recordDeletion(COLLECTION_TRANSACTIONS, it.id, now) }
+        }
+    }
+
+    // ---- budgets ---------------------------------------------------------------------------------
+
+    /** Sets (or, with limit <= 0, removes) the budget for a month. [categoryId] null = overall monthly budget. */
+    suspend fun setBudget(year: Int, month: Int, categoryId: String?, limit: Long, now: Long) {
+        val existing = budgetDao.getAll().firstOrNull { it.year == year && it.month == month && it.categoryId == categoryId }
+        if (limit <= 0) {
+            if (existing != null) deleteBudget(existing.id, now)
+            return
+        }
+        budgetDao.upsert(BudgetEntity(existing?.id ?: id(), year, month, categoryId, limit, now))
+    }
+
+    suspend fun deleteBudget(budgetId: String, now: Long) {
+        budgetDao.delete(budgetId)
+        recordDeletion(COLLECTION_BUDGETS, budgetId, now)
+    }
+
+    /** Copies every budget of one month into another, without overwriting budgets that already exist there. */
+    suspend fun copyBudgets(fromYear: Int, fromMonth: Int, toYear: Int, toMonth: Int, now: Long) {
+        val all = budgetDao.getAll()
+        all.filter { it.year == fromYear && it.month == fromMonth }.forEach { b ->
+            val exists = all.any { it.year == toYear && it.month == toMonth && it.categoryId == b.categoryId }
+            if (!exists) budgetDao.upsert(BudgetEntity(id(), toYear, toMonth, b.categoryId, b.limitAmount, now))
+        }
+    }
+
+    // ---- savings goals ---------------------------------------------------------------------------
+
+    suspend fun addGoal(name: String, target: Long, targetDate: Long?, now: Long) =
+        savingsDao.insertGoal(SavingsGoalEntity(id(), name.trim(), target, targetDate, false, now, now))
+
+    suspend fun updateGoal(g: SavingsGoalEntity, now: Long) = savingsDao.updateGoal(g.copy(updatedAt = now))
+
+    /** [signedAmount]: positive = set aside for the goal, negative = take back out. Never touches income/expense. */
+    suspend fun addAllocation(goalId: String, signedAmount: Long, note: String, epochMillis: Long, now: Long) =
+        savingsDao.insertAllocation(SavingsAllocationEntity(id(), goalId, signedAmount, epochMillis, note.trim(), now))
 }

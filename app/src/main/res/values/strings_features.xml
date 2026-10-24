@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_more">আরও</string>
+    <string name="more_budgets">বাজেট</string>
+    <string name="more_budgets_hint">মাসিক ও ক্যাটাগরি অনুযায়ী খরচের সীমা</string>
+    <string name="more_savings">সঞ্চয় লক্ষ্য</string>
+    <string name="more_savings_hint">লক্ষ্য ঠিক করুন ও টাকা জমান</string>
+    <string name="more_settings_hint">ভাষা, থিম, ব্যাকআপ</string>
+
+    <string name="tx_edit_title">লেনদেন সম্পাদনা</string>
+    <string name="history_search">খুঁজুন (বিবরণ, নোট, ক্যাটাগরি, পরিমাণ)</string>
+    <string name="history_results">%1$d টি লেনদেন</string>
+    <string name="history_no_match">এই ফিল্টারে কোনো লেনদেন নেই</string>
+    <string name="history_confirm_delete_transfer">ট্রান্সফার মুছলে তার ফিও মুছে যাবে। আপনি কি নিশ্চিত?</string>
+    <string name="filter_all">সব</string>
+    <string name="filter_all_time">সব সময়</string>
+    <string name="filter_week">৭ দিন</string>
+    <string name="filter_this_month">এই মাস</string>
+    <string name="filter_last_month">গত মাস</string>
+
+    <string name="reports_prev_month">আগের মাস</string>
+    <string name="reports_next_month">পরের মাস</string>
+    <string name="reports_net">মাসের নেট (আয় - ব্যয়)</string>
+    <string name="reports_opening">শুরুর ব্যালেন্স</string>
+    <string name="reports_closing">শেষের ব্যালেন্স</string>
+    <string name="reports_savings">এই মাসের সঞ্চয়</string>
+    <string name="reports_set_aside">জমানো হয়েছে</string>
+    <string name="reports_taken_back">তুলে নেওয়া হয়েছে</string>
+    <string name="reports_expense_by_category">ক্যাটাগরি অনুযায়ী ব্যয়</string>
+    <string name="reports_income_by_category">ক্যাটাগরি অনুযায়ী আয়</string>
+    <string name="reports_trend">গত ৬ মাসের আয় ও ব্যয়</string>
+    <string name="reports_no_data">এই মাসে কোনো তথ্য নেই</string>
+
+    <string name="budget_overall">মাসের মোট বাজেট</string>
+    <string name="budget_by_category">ক্যাটাগরি অনুযায়ী বাজেট</string>
+    <string name="budget_set_title">বাজেট: %1$s</string>
+    <string name="budget_not_set">বাজেট সেট করা নেই। সেট করতে ট্যাপ করুন।</string>
+    <string name="budget_left">%1$s বাকি আছে</string>
+    <string name="budget_over_by">%1$s বেশি খরচ হয়েছে</string>
+    <string name="budget_remove">বাজেট সরান</string>
+    <string name="budget_copy_previous">আগের মাসের বাজেট কপি করুন</string>
+
+    <string name="savings_new_goal">নতুন লক্ষ্য</string>
+    <string name="savings_edit_goal">লক্ষ্য সম্পাদনা</string>
+    <string name="savings_goal_name">লক্ষ্যের নাম</string>
+    <string name="savings_target_amount">লক্ষ্যের পরিমাণ</string>
+    <string name="savings_no_target_date">তারিখ ঠিক করা নেই (ঐচ্ছিক)</string>
+    <string name="savings_clear_date">তারিখ সরান</string>
+    <string name="savings_target_date">লক্ষ্যের তারিখ: %1$s</string>
+    <string name="savings_set_aside">জমান</string>
+    <string name="savings_take_back">তুলে নিন</string>
+    <string name="savings_show_history">ইতিহাস দেখুন</string>
+    <string name="savings_hide_history">ইতিহাস লুকান</string>
+    <string name="savings_no_history">এখনো কিছু জমানো হয়নি</string>
+    <string name="savings_archived">আর্কাইভ করা লক্ষ্য</string>
+    <string name="error_exceeds_goal">এই লক্ষ্যে এত টাকা জমা নেই</string>
+    <string name="error_goal_has_money">লক্ষ্যে টাকা জমা আছে। আগে টাকা তুলে নিন, তারপর আর্কাইভ করুন।</string>
+
+    <string name="backup_title">ব্যাকআপ ও রিস্টোর</string>
+    <string name="backup_description">সব ওয়ালেট, লেনদেন, বাজেট ও সঞ্চয় একটি ফাইলে সংরক্ষণ করুন। ফাইলে আপনার আর্থিক তথ্য থাকে, তাই নিরাপদ জায়গায় রাখুন।</string>
+    <string name="backup_export">ব্যাকআপ নিন</string>
+    <string name="backup_import">রিস্টোর করুন</string>
+    <string name="backup_import_confirm">ব্যাকআপ ফাইলের যে তথ্য এই ফোনে নেই তা যোগ হবে। আগের তথ্য বদলাবে না বা মুছবে না।</string>
+    <string name="backup_import_action">রিস্টোর</string>
+    <string name="backup_exported">ব্যাকআপ ফাইল সংরক্ষণ করা হয়েছে।</string>
+    <string name="backup_imported">রিস্টোর শেষ। %1$d টি নতুন তথ্য যোগ হয়েছে।</string>
+    <string name="backup_error_write">ফাইল সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="backup_error_format">এটি পার্সোনাল হিসাবের সঠিক ব্যাকআপ ফাইল নয়, বা ফাইলটি নষ্ট।</string>
+    <string name="backup_error_restore">রিস্টোর করা যায়নি। কোনো তথ্য বদলানো হয়নি।</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+</resources>

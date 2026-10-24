@@ -14,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.personalhisab.app.R
+import com.personalhisab.app.data.local.TransactionEntity
 import com.personalhisab.app.domain.Money
 import com.personalhisab.app.domain.TxType
 import com.personalhisab.app.ui.AppState
@@ -31,17 +32,24 @@ import java.time.ZoneOffset
 fun AddTransactionSheet(
     state: AppState, initialType: TxType, onDismiss: () -> Unit,
     onSave: (TxType, Long?, Long?, String?, String?, String?, Long, Boolean, String, String, (SaveResult) -> Unit) -> Unit,
+    /** When set, the sheet edits this transaction instead of creating a new one (the type cannot change). */
+    editing: TransactionEntity? = null,
+    /** Fee amount of the transfer being edited, if it has a fee row. */
+    editingFee: Long? = null,
 ) {
-    val wallets = remember(state.wallets) { state.wallets.filter { !it.wallet.archived } }
+    // Archived wallets are hidden for new entries, but an edited record may still point at one.
+    val wallets = remember(state.wallets, editing) {
+        state.wallets.filter { !it.wallet.archived || it.wallet.id == editing?.walletId || it.wallet.id == editing?.toWalletId }
+    }
     var type by remember { mutableStateOf(initialType) }
-    var amount by remember { mutableStateOf("") }
-    var fee by remember { mutableStateOf("") }
-    var walletId by remember { mutableStateOf(wallets.firstOrNull()?.wallet?.id) }
-    var toWalletId by remember { mutableStateOf(wallets.getOrNull(1)?.wallet?.id) }
-    var categoryId by remember { mutableStateOf<String?>(null) }
-    var millis by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    var desc by remember { mutableStateOf("") }
-    var note by remember { mutableStateOf("") }
+    var amount by remember { mutableStateOf(editing?.let { Money.plain(it.amount) } ?: "") }
+    var fee by remember { mutableStateOf(editingFee?.let { Money.plain(it) } ?: "") }
+    var walletId by remember { mutableStateOf(editing?.walletId ?: wallets.firstOrNull()?.wallet?.id) }
+    var toWalletId by remember { mutableStateOf(editing?.toWalletId ?: wallets.getOrNull(1)?.wallet?.id) }
+    var categoryId by remember { mutableStateOf(editing?.categoryId) }
+    var millis by remember { mutableLongStateOf(editing?.epochMillis ?: System.currentTimeMillis()) }
+    var desc by remember { mutableStateOf(editing?.description.orEmpty()) }
+    var note by remember { mutableStateOf(editing?.note.orEmpty()) }
     var error by remember { mutableStateOf<Int?>(null) }
     var showDate by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
@@ -54,9 +62,13 @@ fun AddTransactionSheet(
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 32.dp).imePadding(),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val types = listOf(TxType.INCOME to R.string.type_income, TxType.EXPENSE to R.string.type_expense, TxType.TRANSFER to R.string.type_transfer)
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                types.forEachIndexed { i, (t, label) ->
-                    SegmentedButton(type == t, { type = t; error = null }, SegmentedButtonDefaults.itemShape(i, types.size)) { Text(stringResource(label)) }
+            if (editing != null) {
+                Text(stringResource(R.string.tx_edit_title), style = MaterialTheme.typography.titleLarge)
+            } else {
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    types.forEachIndexed { i, (t, label) ->
+                        SegmentedButton(type == t, { type = t; error = null }, SegmentedButtonDefaults.itemShape(i, types.size)) { Text(stringResource(label)) }
+                    }
                 }
             }
             if (wallets.isEmpty()) {

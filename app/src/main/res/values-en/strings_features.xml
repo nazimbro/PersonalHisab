@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_more">More</string>
+    <string name="more_budgets">Budgets</string>
+    <string name="more_budgets_hint">Monthly and per-category spending limits</string>
+    <string name="more_savings">Savings goals</string>
+    <string name="more_savings_hint">Set goals and put money aside</string>
+    <string name="more_settings_hint">Language, theme, backup</string>
+
+    <string name="tx_edit_title">Edit transaction</string>
+    <string name="history_search">Search (description, note, category, amount)</string>
+    <string name="history_results">%1$d transactions</string>
+    <string name="history_no_match">No transactions match this filter</string>
+    <string name="history_confirm_delete_transfer">Deleting a transfer also deletes its fee. Are you sure?</string>
+    <string name="filter_all">All</string>
+    <string name="filter_all_time">All time</string>
+    <string name="filter_week">7 days</string>
+    <string name="filter_this_month">This month</string>
+    <string name="filter_last_month">Last month</string>
+
+    <string name="reports_prev_month">Previous month</string>
+    <string name="reports_next_month">Next month</string>
+    <string name="reports_net">Net for the month (income - expenses)</string>
+    <string name="reports_opening">Opening balance</string>
+    <string name="reports_closing">Closing balance</string>
+    <string name="reports_savings">Savings this month</string>
+    <string name="reports_set_aside">Set aside</string>
+    <string name="reports_taken_back">Taken back</string>
+    <string name="reports_expense_by_category">Expenses by category</string>
+    <string name="reports_income_by_category">Income by category</string>
+    <string name="reports_trend">Income and expenses, last 6 months</string>
+    <string name="reports_no_data">No data this month</string>
+
+    <string name="budget_overall">Total budget for the month</string>
+    <string name="budget_by_category">Budget by category</string>
+    <string name="budget_set_title">Budget: %1$s</string>
+    <string name="budget_not_set">No budget set. Tap to set one.</string>
+    <string name="budget_left">%1$s left</string>
+    <string name="budget_over_by">Over budget by %1$s</string>
+    <string name="budget_remove">Remove budget</string>
+    <string name="budget_copy_previous">Copy last month\'s budgets</string>
+
+    <string name="savings_new_goal">New goal</string>
+    <string name="savings_edit_goal">Edit goal</string>
+    <string name="savings_goal_name">Goal name</string>
+    <string name="savings_target_amount">Target amount</string>
+    <string name="savings_no_target_date">No target date (optional)</string>
+    <string name="savings_clear_date">Clear date</string>
+    <string name="savings_target_date">Target date: %1$s</string>
+    <string name="savings_set_aside">Set aside</string>
+    <string name="savings_take_back">Take back</string>
+    <string name="savings_show_history">Show history</string>
+    <string name="savings_hide_history">Hide history</string>
+    <string name="savings_no_history">Nothing set aside yet</string>
+    <string name="savings_archived">Archived goals</string>
+    <string name="error_exceeds_goal">This goal does not hold that much</string>
+    <string name="error_goal_has_money">This goal still holds money. Take it back first, then archive.</string>
+
+    <string name="backup_title">Backup and restore</string>
+    <string name="backup_description">Save all wallets, transactions, budgets and savings into one file. The file contains your financial data, so keep it somewhere safe.</string>
+    <string name="backup_export">Back up</string>
+    <string name="backup_import">Restore</string>
+    <string name="backup_import_confirm">Data in the backup file that is not on this phone will be added. Existing data is not changed or deleted.</string>
+    <string name="backup_import_action">Restore</string>
+    <string name="backup_exported">Backup file saved.</string>
+    <string name="backup_imported">Restore finished. %1$d new records were added.</string>
+    <string name="backup_error_write">Could not save the file. Please try again.</string>
+    <string name="backup_error_format">This is not a valid Personal Hisab backup file, or it is damaged.</string>
+    <string name="backup_error_restore">Could not restore. Nothing was changed.</string>
+    <string name="settings_version">Version %1$s</string>
+</resources>

@@ -19,12 +19,14 @@ internal object CloudMapper {
         "archived" to w.archived, "createdAt" to w.createdAt, "updatedAt" to w.updatedAt,
     )
 
-    fun walletFrom(m: Map<String, Any?>): WalletEntity? = WalletEntity(
-        id = m.str("id") ?: return null, name = m.str("name") ?: return null,
-        iconKey = m.str("iconKey") ?: "cash", openingBalance = m.long("openingBalance") ?: return null,
-        archived = m.bool("archived") ?: false, createdAt = m.long("createdAt") ?: return null,
-        updatedAt = m.long("updatedAt") ?: return null,
-    )
+    fun walletFrom(m: Map<String, Any?>): WalletEntity? {
+        return WalletEntity(
+            id = m.str("id") ?: return null, name = m.str("name") ?: return null,
+            iconKey = m.str("iconKey") ?: "cash", openingBalance = m.long("openingBalance") ?: return null,
+            archived = m.bool("archived") ?: false, createdAt = m.long("createdAt") ?: return null,
+            updatedAt = m.long("updatedAt") ?: return null,
+        )
+    }
 
     // ---- categories ----
     fun categoryToMap(c: CategoryEntity): Map<String, Any?> = mapOf(
@@ -32,12 +34,14 @@ internal object CloudMapper {
         "isCustom" to c.isCustom, "archived" to c.archived, "updatedAt" to c.updatedAt,
     )
 
-    fun categoryFrom(m: Map<String, Any?>): CategoryEntity? = CategoryEntity(
-        id = m.str("id") ?: return null, name = m.str("name") ?: "", nameKey = m.str("nameKey"),
-        kind = m.str("kind") ?: return null, iconKey = m.str("iconKey") ?: "more",
-        isCustom = m.bool("isCustom") ?: false, archived = m.bool("archived") ?: false,
-        updatedAt = m.long("updatedAt") ?: return null,
-    )
+    fun categoryFrom(m: Map<String, Any?>): CategoryEntity? {
+        return CategoryEntity(
+            id = m.str("id") ?: return null, name = m.str("name") ?: "", nameKey = m.str("nameKey"),
+            kind = m.str("kind") ?: return null, iconKey = m.str("iconKey") ?: "more",
+            isCustom = m.bool("isCustom") ?: false, archived = m.bool("archived") ?: false,
+            updatedAt = m.long("updatedAt") ?: return null,
+        )
+    }
 
     // ---- transactions ----
     fun transactionToMap(t: TransactionEntity): Map<String, Any?> = mapOf(
@@ -47,15 +51,17 @@ internal object CloudMapper {
         "isTransferFee" to t.isTransferFee, "createdAt" to t.createdAt, "updatedAt" to t.updatedAt,
     )
 
-    fun transactionFrom(m: Map<String, Any?>): TransactionEntity? = TransactionEntity(
-        id = m.str("id") ?: return null, type = m.str("type") ?: return null,
-        amount = m.long("amount") ?: return null, walletId = m.str("walletId") ?: return null,
-        toWalletId = m.str("toWalletId"), categoryId = m.str("categoryId"),
-        epochMillis = m.long("epochMillis") ?: return null, hasTime = m.bool("hasTime") ?: true,
-        description = m.str("description") ?: "", note = m.str("note") ?: "", groupId = m.str("groupId"),
-        isTransferFee = m.bool("isTransferFee") ?: false, createdAt = m.long("createdAt") ?: return null,
-        updatedAt = m.long("updatedAt") ?: return null,
-    )
+    fun transactionFrom(m: Map<String, Any?>): TransactionEntity? {
+        return TransactionEntity(
+            id = m.str("id") ?: return null, type = m.str("type") ?: return null,
+            amount = m.long("amount") ?: return null, walletId = m.str("walletId") ?: return null,
+            toWalletId = m.str("toWalletId"), categoryId = m.str("categoryId"),
+            epochMillis = m.long("epochMillis") ?: return null, hasTime = m.bool("hasTime") ?: true,
+            description = m.str("description") ?: "", note = m.str("note") ?: "", groupId = m.str("groupId"),
+            isTransferFee = m.bool("isTransferFee") ?: false, createdAt = m.long("createdAt") ?: return null,
+            updatedAt = m.long("updatedAt") ?: return null,
+        )
+    }
 
     // ---- savings goals ----
     fun goalToMap(g: SavingsGoalEntity): Map<String, Any?> = mapOf(
@@ -63,12 +69,14 @@ internal object CloudMapper {
         "archived" to g.archived, "createdAt" to g.createdAt, "updatedAt" to g.updatedAt,
     )
 
-    fun goalFrom(m: Map<String, Any?>): SavingsGoalEntity? = SavingsGoalEntity(
-        id = m.str("id") ?: return null, name = m.str("name") ?: return null,
-        targetAmount = m.long("targetAmount") ?: return null, targetDate = m.long("targetDate"),
-        archived = m.bool("archived") ?: false, createdAt = m.long("createdAt") ?: return null,
-        updatedAt = m.long("updatedAt") ?: return null,
-    )
+    fun goalFrom(m: Map<String, Any?>): SavingsGoalEntity? {
+        return SavingsGoalEntity(
+            id = m.str("id") ?: return null, name = m.str("name") ?: return null,
+            targetAmount = m.long("targetAmount") ?: return null, targetDate = m.long("targetDate"),
+            archived = m.bool("archived") ?: false, createdAt = m.long("createdAt") ?: return null,
+            updatedAt = m.long("updatedAt") ?: return null,
+        )
+    }
 
     // ---- savings allocations ----
     fun allocationToMap(a: SavingsAllocationEntity): Map<String, Any?> = mapOf(
@@ -76,11 +84,13 @@ internal object CloudMapper {
         "note" to a.note, "updatedAt" to a.updatedAt,
     )
 
-    fun allocationFrom(m: Map<String, Any?>): SavingsAllocationEntity? = SavingsAllocationEntity(
-        id = m.str("id") ?: return null, goalId = m.str("goalId") ?: return null,
-        amount = m.long("amount") ?: return null, epochMillis = m.long("epochMillis") ?: return null,
-        note = m.str("note") ?: "", updatedAt = m.long("updatedAt") ?: return null,
-    )
+    fun allocationFrom(m: Map<String, Any?>): SavingsAllocationEntity? {
+        return SavingsAllocationEntity(
+            id = m.str("id") ?: return null, goalId = m.str("goalId") ?: return null,
+            amount = m.long("amount") ?: return null, epochMillis = m.long("epochMillis") ?: return null,
+            note = m.str("note") ?: "", updatedAt = m.long("updatedAt") ?: return null,
+        )
+    }
 
     // ---- budgets ----
     fun budgetToMap(b: BudgetEntity): Map<String, Any?> = mapOf(
@@ -88,9 +98,11 @@ internal object CloudMapper {
         "limitAmount" to b.limitAmount, "updatedAt" to b.updatedAt,
     )
 
-    fun budgetFrom(m: Map<String, Any?>): BudgetEntity? = BudgetEntity(
-        id = m.str("id") ?: return null, year = m.int("year") ?: return null, month = m.int("month") ?: return null,
-        categoryId = m.str("categoryId"), limitAmount = m.long("limitAmount") ?: return null,
-        updatedAt = m.long("updatedAt") ?: return null,
-    )
+    fun budgetFrom(m: Map<String, Any?>): BudgetEntity? {
+        return BudgetEntity(
+            id = m.str("id") ?: return null, year = m.int("year") ?: return null, month = m.int("month") ?: return null,
+            categoryId = m.str("categoryId"), limitAmount = m.long("limitAmount") ?: return null,
+            updatedAt = m.long("updatedAt") ?: return null,
+        )
+    }
 }

@@ -8,7 +8,11 @@ Offline-first personal finance app. Kotlin, Jetpack Compose, Material 3, Room, D
 | 1 | Gradle config, theme (violet/cyan), logo, launcher icon, bn/en strings | Written, NOT yet compiled |
 | 2 | Room entities/DAOs, calculation engine, Money utils, unit tests | Written, NOT yet compiled or run |
 | 3 | Dashboard, wallets, Add Transaction sheet, basic History list | Written, NOT yet compiled |
-| 4-8 | History filters/edit/delete, reports, budgets, savings, settings, backup | Not started |
+| 4 | History: search, filters (type, period, wallet), edit, delete | Written, NOT yet compiled |
+| 5 | Reports: monthly summary, category breakdown, 6-month trend | Written, NOT yet compiled |
+| 6 | Budgets (overall + per category) and savings goals | Written, NOT yet compiled |
+| 7 | Settings: language, theme, nickname; More tab | Written, NOT yet compiled |
+| 8 | Backup / restore (JSON file, merge) | Written, NOT yet compiled |
 | 9 | Firebase login (email + password) and cloud sync (Firestore) | Written, NOT yet compiled |
 
 ## Build with GitHub (no Android Studio needed)
@@ -46,3 +50,9 @@ If a different account signs in on the same phone, the local data is cleared fir
 
 ## Money rule
 All amounts are `Long` poisha (1 taka = 100 poisha). No Float/Double for money.
+
+## Screens
+Bottom tabs: Home, History, Reports, Wallets, More (Budgets, Savings goals, Settings).
+- Editing a transfer also updates its fee row; deleting a transfer deletes its fee. Deletions are synced to the cloud as tombstones.
+- A savings goal that still holds money cannot be archived (take the money back first).
+- Backup file = one JSON file (versioned). Restore MERGES: records already on the phone are kept, missing ones are added; a damaged file changes nothing.

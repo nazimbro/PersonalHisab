@@ -16,6 +16,9 @@ object Money {
         return taka * 100 + frac
     }
 
+    /** Editable text for a non-negative amount: "1250.50" (no symbol or separators). */
+    fun plain(amount: Poisha): String = "${amount / 100}.${(amount % 100).toString().padStart(2, '0')}"
+
     /** Format poisha as "৳1,250.50" (Latin digits) or Bengali digits when [bengaliDigits] is true. */
     fun format(amount: Poisha, bengaliDigits: Boolean = false, showDecimals: Boolean = true): String {
         val neg = amount < 0
